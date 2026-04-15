@@ -1,0 +1,264 @@
+/* ================= PAGE ================= */
+
+.cart-container {
+  padding: 40px 8%;
+  background: #f5f7fa;
+  min-height: 80vh;
+}
+
+.cart-title {
+  font-size: 28px;
+  margin-bottom: 30px;
+  font-weight: 600;
+}
+
+.empty {
+  font-size: 16px;
+  color: #666;
+}
+
+/* ================= CART ITEM ================= */
+
+.cart-item {
+  background: #ffffff;
+  padding: 18px 25px;
+  border-radius: 12px;
+  margin-bottom: 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  transition: 0.3s ease;
+}
+
+.cart-item:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+}
+
+.item-name {
+  font-size: 16px;
+}
+
+.qty-box {
+  font-size: 14px;
+  color: #555;
+}
+
+.remove-btn {
+  background: #ff4d4f;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 6px;
+  color: white;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.remove-btn:hover {
+  background: #e60023;
+  transform: scale(1.05);
+}
+
+/* ================= COUPON SECTION ================= */
+
+.coupon-box {
+  margin-top: 25px;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.coupon-box input {
+  flex: 1;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid #ddd;
+  font-size: 14px;
+  transition: 0.3s;
+}
+
+.coupon-box input:focus {
+  border-color: #0a58ff;
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(10, 88, 255, 0.1);
+}
+
+.coupon-box button {
+  padding: 10px 16px;
+  background: linear-gradient(135deg, #0a58ff, #0046cc);
+  border: none;
+  color: white;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.coupon-box button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(0, 70, 204, 0.3);
+}
+
+/* ================= DISCOUNT ================= */
+
+.discount {
+  margin-top: 10px;
+  font-size: 15px;
+  color: green;
+  font-weight: 500;
+}
+
+/* ================= TOTAL ================= */
+
+.total {
+  margin-top: 20px;
+  font-size: 20px;
+  font-weight: 600;
+  color: #0a58ff;
+}
+
+/* ================= CHECKOUT BUTTON ================= */
+
+.checkout-btn {
+  margin-top: 20px;
+  padding: 14px 20px;
+  background: linear-gradient(135deg, #28a745, #1e7e34);
+  border: none;
+  color: white;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.checkout-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 15px rgba(30, 126, 52, 0.3);
+}
+
+.checkout-btn:active {
+  transform: scale(0.98);
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media (max-width: 768px) {
+  .cart-item {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .coupon-box {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .coupon-box input,
+  .coupon-box button {
+    width: 100%;
+  }
+
+  .checkout-btn {
+    width: 100%;
+  }
+}
+/* ===== MOBILE IMPROVEMENTS ===== */
+@media (max-width: 768px) {
+
+  .cart-container {
+    padding: 20px 15px;
+  }
+
+  .cart-title {
+    font-size: 22px;
+    margin-bottom: 20px;
+  }
+
+  /* Cart item improvements */
+  .cart-item {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 15px;
+    border-radius: 10px;
+  }
+
+  .item-name {
+    font-size: 15px;
+  }
+
+  .qty-box {
+    font-size: 13px;
+  }
+
+  .remove-btn {
+    width: 100%;
+    padding: 10px;
+    font-size: 14px;
+  }
+
+  /* Coupon section */
+  .coupon-box {
+    flex-direction: column;
+    width: 100%;
+    gap: 10px;
+  }
+
+  .coupon-box input {
+    width: 100%;
+    font-size: 16px; /* prevent zoom */
+    padding: 12px;
+  }
+
+  .coupon-box button {
+    width: 100%;
+    padding: 12px;
+    font-size: 15px;
+  }
+
+  /* Total */
+  .total {
+    font-size: 18px;
+  }
+
+  /* Checkout button */
+  .checkout-btn {
+    width: 100%;
+    padding: 16px;
+    font-size: 16px;
+  }
+}
+
+/* ===== EXTRA SMALL DEVICES ===== */
+@media (max-width: 500px) {
+
+  .cart-container {
+    padding: 15px 10px;
+  }
+
+  .cart-item {
+    padding: 12px;
+  }
+
+  .cart-title {
+    font-size: 20px;
+  }
+
+  .total {
+    font-size: 17px;
+  }
+
+  /* Sticky checkout button (very useful UX) */
+  .checkout-btn {
+    position: sticky;
+    bottom: 10px;
+  }
+
+  /* Touch feedback */
+  .remove-btn:active,
+  .checkout-btn:active {
+    transform: scale(0.97);
+  }
+}

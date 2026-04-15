@@ -1,0 +1,42 @@
+/* makes footer stay at bottom always */
+html, body, #root {
+  height: 100%;
+  margin: 0;
+}
+
+.app-wrapper {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* page takes remaining space */
+.page-content {
+  flex: 1;
+}
+/* ===== EXTRA STABILITY ===== */
+
+/* Prevent overflow issues on mobile */
+body {
+  overflow-x: hidden;
+}
+
+/* Ensure proper height handling on mobile browsers */
+html, body {
+  min-height: 100%;
+}
+
+/* Fix for mobile viewport height (important) */
+.app-wrapper {
+  min-height: 100dvh; /* better than 100vh for mobile */
+}
+
+/* Smooth scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Prevent content from touching edges on small screens */
+.page-content {
+  width: 100%;
+}

@@ -1,0 +1,244 @@
+/* ================= PAGE LAYOUT ================= */
+
+.checkout-page {
+  display: flex;
+  gap: 30px;
+  padding: 40px 8%;
+  background: #f5f7fa;
+  min-height: 80vh;
+}
+
+/* ================= LEFT SIDE ================= */
+
+.checkout-left {
+  flex: 2;
+  background: #ffffff;
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+.checkout-left h2 {
+  margin-bottom: 15px;
+  font-size: 20px;
+  font-weight: 600;
+}
+
+/* ADDRESS TEXTAREA */
+
+.checkout-left textarea {
+  width: 100%;
+  min-height: 100px;
+  padding: 12px;
+  border-radius: 8px;
+  border: 1px solid #ddd;
+  resize: none;
+  font-size: 14px;
+  margin-bottom: 25px;
+  transition: 0.3s;
+}
+
+.checkout-left textarea:focus {
+  border-color: #0a58ff;
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(10, 88, 255, 0.1);
+}
+
+/* ================= ORDER ITEMS ================= */
+
+.checkout-item {
+  display: flex;
+  gap: 15px;
+  padding: 15px 0;
+  border-bottom: 1px solid #eee;
+}
+
+.checkout-item img {
+  width: 70px;
+  height: 70px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.checkout-item h4 {
+  margin: 0;
+  font-size: 16px;
+}
+
+.checkout-item p {
+  margin: 4px 0;
+  font-size: 14px;
+  color: #555;
+}
+
+/* ================= RIGHT SIDE ================= */
+
+.checkout-right {
+  flex: 1;
+  background: #ffffff;
+  padding: 25px;
+  border-radius: 12px;
+  height: fit-content;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+.checkout-right h2 {
+  margin-bottom: 20px;
+  font-size: 20px;
+  font-weight: 600;
+}
+
+/* ================= PRICE ROW ================= */
+
+.price-row {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 12px;
+  font-size: 15px;
+}
+
+.price-row span:last-child {
+  font-weight: 500;
+}
+
+.price-row.total {
+  font-size: 18px;
+  font-weight: bold;
+  color: #0a58ff;
+}
+
+.free {
+  color: green;
+  font-weight: 500;
+}
+
+/* ================= BUTTON ================= */
+
+.place-btn {
+  width: 100%;
+  padding: 14px;
+  margin-top: 20px;
+  background: linear-gradient(135deg, #ff9800, #ff6a00);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.place-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 15px rgba(255, 106, 0, 0.3);
+}
+
+.place-btn:active {
+  transform: scale(0.98);
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media (max-width: 992px) {
+  .checkout-page {
+    flex-direction: column;
+  }
+
+  .checkout-right {
+    margin-top: 20px;
+  }
+}
+/* ===== MOBILE IMPROVEMENTS ===== */
+@media (max-width: 992px) {
+
+  .checkout-page {
+    flex-direction: column;
+    padding: 20px 15px;
+    gap: 20px;
+  }
+
+  .checkout-left,
+  .checkout-right {
+    padding: 20px;
+    border-radius: 10px;
+  }
+
+  .checkout-left h2,
+  .checkout-right h2 {
+    font-size: 18px;
+  }
+
+  /* Address textarea */
+  .checkout-left textarea {
+    font-size: 16px; /* prevent zoom */
+    padding: 14px;
+  }
+
+  /* Order items */
+  .checkout-item {
+    gap: 12px;
+  }
+
+  .checkout-item img {
+    width: 60px;
+    height: 60px;
+  }
+
+  .checkout-item h4 {
+    font-size: 15px;
+  }
+
+  .checkout-item p {
+    font-size: 13px;
+  }
+
+  /* Price rows */
+  .price-row {
+    font-size: 14px;
+  }
+
+  .price-row.total {
+    font-size: 16px;
+  }
+
+  /* Button */
+  .place-btn {
+    padding: 16px;
+    font-size: 16px;
+  }
+}
+
+/* ===== EXTRA SMALL DEVICES ===== */
+@media (max-width: 500px) {
+
+  .checkout-page {
+    padding: 15px 10px;
+  }
+
+  .checkout-left,
+  .checkout-right {
+    padding: 15px;
+  }
+
+  /* Stack item content neatly */
+  .checkout-item {
+    align-items: flex-start;
+  }
+
+  /* Sticky order summary (important UX) */
+  .checkout-right {
+    position: sticky;
+    bottom: 10px;
+  }
+
+  /* Button always visible */
+  .place-btn {
+    position: sticky;
+    bottom: 10px;
+  }
+
+  /* Touch feedback */
+  .place-btn:active {
+    transform: scale(0.97);
+  }
+}

@@ -1,0 +1,125 @@
+.success-container{
+  height:80vh;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  background:#f8fafc;
+}
+
+.success-box{
+  background:white;
+  padding:40px 60px;
+  border-radius:16px;
+  box-shadow:0 10px 30px rgba(0,0,0,0.1);
+  animation:pop .4s ease;
+}
+
+.success-icon{
+  font-size:70px;
+  color:#22c55e;
+  margin-bottom:15px;
+}
+
+.success-title{
+  font-size:28px;
+  font-weight:700;
+  margin-bottom:10px;
+}
+
+.success-sub{
+  color:#555;
+  margin-bottom:25px;
+}
+
+.success-btn{
+  padding:12px 28px;
+  background:#2563eb;
+  color:white;
+  border:none;
+  border-radius:10px;
+  cursor:pointer;
+  font-weight:600;
+  transition:.2s;
+}
+
+.success-btn:hover{
+  background:#1d4ed8;
+}
+
+@keyframes pop{
+  from{transform:scale(.8);opacity:0}
+  to{transform:scale(1);opacity:1}
+}
+/* ===== MOBILE IMPROVEMENTS ===== */
+@media (max-width: 768px) {
+
+  .success-container {
+    height: auto;
+    min-height: 100dvh;
+    padding: 20px 15px;
+  }
+
+  .success-box {
+    padding: 30px 20px;
+    border-radius: 14px;
+  }
+
+  .success-icon {
+    font-size: 55px;
+  }
+
+  .success-title {
+    font-size: 22px;
+  }
+
+  .success-sub {
+    font-size: 14px;
+  }
+
+  .success-btn {
+    width: 100%;
+    padding: 14px;
+    font-size: 15px;
+  }
+}
+
+/* ===== EXTRA SMALL DEVICES ===== */
+@media (max-width: 500px) {
+
+  .success-container {
+    padding: 15px 10px;
+  }
+
+  .success-box {
+    padding: 25px 15px;
+  }
+
+  .success-icon {
+    font-size: 48px;
+  }
+
+  .success-title {
+    font-size: 20px;
+  }
+
+  .success-sub {
+    font-size: 13px;
+  }
+
+  /* Remove hover effect */
+  .success-btn:hover {
+    transform: none;
+  }
+
+  /* Touch feedback */
+  .success-btn:active {
+    transform: scale(0.96);
+  }
+}
+
+/* ===== SMOOTH UX ===== */
+.success-container {
+  scroll-behavior: smooth;
+}

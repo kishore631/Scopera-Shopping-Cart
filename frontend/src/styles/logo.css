@@ -1,0 +1,164 @@
+/* ---------- BRAND CONTAINER ---------- */
+.brand{
+  cursor:pointer;
+  display:inline-flex;
+  flex-direction:column;
+  align-items:flex-start;   /* IMPORTANT */
+  justify-content:center;
+  line-height:1;
+}
+
+/* ---------- MAIN LOGO TEXT ---------- */
+.logo-text{
+  font-size:34px;
+  font-weight:800;
+  letter-spacing:4px;
+  color:#ffffff;
+  display:flex;
+  align-items:center;
+  margin:0;
+}
+
+/* O LENS */
+.logo-text span{
+  position:relative;
+  display:inline-block;
+  width:0.70em;
+  height:0.70em;
+  margin:0 6px;
+  transform:translateY(0.04em);
+}
+
+/* lens */
+.logo-text span::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  border-radius:50%;
+  background:
+    radial-gradient(circle at 40% 35%, #a8ffe3 5%, #1ec98a 40%, #0a5c3f 75%, #021b13 100%);
+  box-shadow:
+    inset 0 0 6px rgba(255,255,255,.4),
+    inset 0 0 14px rgba(0,0,0,.8),
+    0 2px 6px rgba(0,0,0,.7);
+}
+
+/* shutter blades */
+.logo-text span::after{
+  content:"";
+  position:absolute;
+  inset:14%;
+  background:conic-gradient(
+    white 0 15deg, transparent 15deg 60deg,
+    white 60deg 75deg, transparent 75deg 120deg,
+    white 120deg 135deg, transparent 135deg 180deg,
+    white 180deg 195deg, transparent 195deg 240deg,
+    white 240deg 255deg, transparent 255deg 300deg,
+    white 300deg 315deg, transparent 315deg 360deg
+  );
+  border-radius:50%;
+  animation:spin 12s linear infinite;
+}
+
+.logo-text:hover span::after{
+  animation-duration:2s;
+}
+
+/* ---------- TAGLINE ---------- */
+.tagline{
+  width:100%;
+  font-size:11px;
+  letter-spacing:5px;
+  color:#d7e2ec;
+  text-transform:uppercase;
+  opacity:0.9;
+
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  margin-top:4px;
+}
+
+/* side lines INSIDE logo width */
+.tagline::before,
+.tagline::after{
+  content:"";
+  flex:1;
+  height:1px;
+  background:linear-gradient(to right, transparent, #7fffd4, transparent);
+  max-width:55px;  /* controls line length */
+}
+
+/* animation */
+@keyframes spin{
+  to{transform:rotate(360deg)}
+}
+/* ===== MOBILE IMPROVEMENTS ===== */
+@media (max-width: 768px) {
+
+  .brand {
+    align-items: flex-start;
+  }
+
+  /* Logo size reduce */
+  .logo-text {
+    font-size: 26px;
+    letter-spacing: 3px;
+  }
+
+  .logo-text span {
+    width: 0.65em;
+    height: 0.65em;
+    margin: 0 4px;
+  }
+
+  /* Tagline */
+  .tagline {
+    font-size: 10px;
+    letter-spacing: 3px;
+    gap: 6px;
+  }
+
+  .tagline::before,
+  .tagline::after {
+    max-width: 35px;
+  }
+}
+
+/* ===== EXTRA SMALL DEVICES ===== */
+@media (max-width: 500px) {
+
+  .logo-text {
+    font-size: 22px;
+    letter-spacing: 2px;
+  }
+
+  .logo-text span {
+    width: 0.6em;
+    height: 0.6em;
+  }
+
+  .tagline {
+    font-size: 9px;
+    letter-spacing: 2px;
+  }
+
+  .tagline::before,
+  .tagline::after {
+    max-width: 25px;
+  }
+
+  /* Reduce animation intensity for performance */
+  .logo-text span::after {
+    animation-duration: 18s;
+  }
+}
+
+/* ===== TOUCH FRIENDLY ===== */
+@media (max-width: 768px) {
+
+  .logo-text:active span::after {
+    animation-duration: 2s;
+  }
+}

@@ -1,0 +1,118 @@
+.settings-container {
+  padding: 30px;
+  background: #f4f7fc;
+  min-height: 100vh;
+}
+
+.settings-container h1 {
+  margin-bottom: 25px;
+}
+
+.settings-card {
+  background: white;
+  padding: 30px;
+  border-radius: 16px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+  max-width: 600px;
+}
+
+.form-group {
+  margin-bottom: 20px;
+  display: flex;
+  flex-direction: column;
+}
+
+.form-group label {
+  margin-bottom: 8px;
+  font-weight: 500;
+}
+
+.form-group input {
+  padding: 10px 15px;
+  border-radius: 8px;
+  border: 1px solid #ddd;
+}
+
+.toggle-group {
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.settings-card button {
+  margin-top: 20px;
+  padding: 12px 20px;
+  border: none;
+  border-radius: 8px;
+  background: #2563eb;
+  color: white;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.settings-card button:hover {
+  background: #1e40af;
+}
+/* ===== MOBILE IMPROVEMENTS ===== */
+@media (max-width: 768px) {
+
+  .settings-container {
+    padding: 15px;
+  }
+
+  .settings-container h1 {
+    font-size: 22px;
+    margin-bottom: 15px;
+  }
+
+  .settings-card {
+    padding: 20px;
+    border-radius: 14px;
+    max-width: 100%;
+  }
+
+  /* Form inputs */
+  .form-group input {
+    font-size: 16px; /* prevents zoom */
+    padding: 12px;
+  }
+
+  .form-group label {
+    font-size: 14px;
+  }
+
+  /* Toggle alignment */
+  .toggle-group {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  /* Button full width */
+  .settings-card button {
+    width: 100%;
+    padding: 14px;
+    font-size: 15px;
+  }
+}
+
+/* ===== EXTRA SMALL DEVICES ===== */
+@media (max-width: 500px) {
+
+  .settings-container {
+    padding: 10px;
+  }
+
+  .settings-card {
+    padding: 16px;
+  }
+
+  .form-group input {
+    padding: 10px;
+  }
+
+  /* Touch feedback */
+  .settings-card button:active {
+    transform: scale(0.97);
+  }
+}

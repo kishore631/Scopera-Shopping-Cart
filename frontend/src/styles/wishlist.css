@@ -1,0 +1,146 @@
+.wishlist-page {
+  padding: 40px;
+}
+
+.wishlist-page h2 {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.empty {
+  text-align: center;
+  font-size: 18px;
+  color: gray;
+}
+
+.wishlist-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px,1fr));
+  gap: 25px;
+}
+
+.wish-card {
+  background: white;
+  border-radius: 14px;
+  padding: 15px;
+  text-align: center;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+}
+
+.wish-card img {
+  height: 160px;
+  object-fit: contain;
+  width: 100%;
+}
+
+.price {
+  color: #0a8a3b;
+  font-weight: bold;
+  font-size: 20px;
+}
+
+.actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.actions button {
+  flex: 1;
+  padding: 10px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.cart {
+  background: #2b6be6;
+  color: white;
+}
+
+.remove {
+  background: #ff4d4d;
+  color: white;
+}
+/* ===== MOBILE IMPROVEMENTS ===== */
+@media (max-width: 768px) {
+
+  .wishlist-page {
+    padding: 20px 15px;
+  }
+
+  .wishlist-page h2 {
+    font-size: 22px;
+    margin-bottom: 20px;
+  }
+
+  .empty {
+    font-size: 16px;
+  }
+
+  /* Grid */
+  .wishlist-grid {
+    gap: 15px;
+  }
+
+  /* Card */
+  .wish-card {
+    padding: 12px;
+    border-radius: 12px;
+  }
+
+  .wish-card img {
+    height: 130px;
+  }
+
+  .price {
+    font-size: 18px;
+  }
+
+  /* Buttons */
+  .actions {
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .actions button {
+    padding: 12px;
+    font-size: 14px;
+  }
+}
+
+/* ===== EXTRA SMALL DEVICES ===== */
+@media (max-width: 500px) {
+
+  .wishlist-page {
+    padding: 15px 10px;
+  }
+
+  /* 2-column layout */
+  .wishlist-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+
+  .wish-card img {
+    height: 110px;
+  }
+
+  .price {
+    font-size: 16px;
+  }
+
+  /* Remove hover effects */
+  .wish-card:hover {
+    transform: none;
+  }
+
+  /* Touch feedback */
+  .wish-card:active {
+    transform: scale(0.97);
+  }
+
+  .actions button:active {
+    transform: scale(0.95);
+  }
+}

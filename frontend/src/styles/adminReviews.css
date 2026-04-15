@@ -1,0 +1,140 @@
+.reviews-container {
+  padding: 30px;
+  background: #f4f7fc;
+  min-height: 100vh;
+}
+
+.reviews-container h1 {
+  margin-bottom: 25px;
+}
+
+/* ===== TABLE WRAPPER ===== */
+
+.reviews-table-wrapper {
+  background: white;
+  padding: 20px;
+  border-radius: 16px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+  overflow-x: auto;
+}
+
+/* ===== TABLE ===== */
+
+.reviews-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.reviews-table th {
+  background: #3b82f6;
+  color: white;
+  padding: 12px;
+  text-align: left;
+}
+
+.reviews-table td {
+  padding: 12px;
+  border-bottom: 1px solid #eee;
+}
+
+.reviews-table tr:hover {
+  background: #f9fafb;
+}
+
+/* ===== DELETE BUTTON ===== */
+
+.delete-btn {
+  padding: 6px 12px;
+  border: none;
+  border-radius: 6px;
+  background: #ef4444;
+  color: white;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.delete-btn:hover {
+  background: #dc2626;
+}
+/* ===== MOBILE IMPROVEMENTS ===== */
+@media (max-width: 768px) {
+
+  .reviews-container {
+    padding: 15px;
+  }
+
+  .reviews-container h1 {
+    font-size: 22px;
+    margin-bottom: 15px;
+  }
+
+  /* Table scroll instead of breaking */
+  .reviews-table {
+    min-width: 600px;
+  }
+
+  .reviews-table-wrapper {
+    padding: 10px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .reviews-table th,
+  .reviews-table td {
+    padding: 10px;
+    font-size: 12px;
+  }
+
+  /* Button touch friendly */
+  .delete-btn {
+    padding: 8px 12px;
+    font-size: 13px;
+  }
+}
+
+/* ===== EXTRA SMALL DEVICES ===== */
+@media (max-width: 500px) {
+
+  .reviews-container {
+    padding: 10px;
+  }
+
+  /* Card-style layout */
+  .reviews-table {
+    border-collapse: separate;
+    border-spacing: 0 10px;
+  }
+
+  .reviews-table tr {
+    background: #fff;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    border-radius: 10px;
+  }
+
+  .reviews-table td {
+    display: block;
+    width: 100%;
+    border-bottom: none;
+    padding: 10px;
+    text-align: left;
+  }
+
+  .reviews-table td::before {
+    content: attr(data-label);
+    font-weight: 600;
+    display: block;
+    margin-bottom: 4px;
+    font-size: 11px;
+    color: #64748b;
+  }
+
+  .reviews-table th {
+    display: none; /* hide header */
+  }
+
+  /* Button full width */
+  .delete-btn {
+    width: 100%;
+    margin-top: 6px;
+  }
+}

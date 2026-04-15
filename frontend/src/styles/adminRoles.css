@@ -1,0 +1,258 @@
+.roles-container {
+  padding: 30px;
+  background: #f1f5f9;
+  min-height: 100vh;
+}
+
+.roles-container h1 {
+  margin-bottom: 25px;
+}
+
+/* ===== CARD ===== */
+
+.roles-card {
+  background: white;
+  padding: 25px;
+  border-radius: 16px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+  margin-bottom: 30px;
+}
+
+.roles-card input[type="text"] {
+  padding: 10px;
+  width: 100%;
+  border-radius: 8px;
+  border: 1px solid #ddd;
+  margin-bottom: 15px;
+}
+
+/* ===== PERMISSION GRID ===== */
+
+.permission-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.permission-grid label {
+  background: #f8fafc;
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+/* ===== BUTTON ===== */
+
+.roles-card button {
+  padding: 10px 16px;
+  border: none;
+  border-radius: 8px;
+  background: #2563eb;
+  color: white;
+  cursor: pointer;
+}
+
+.roles-card button:hover {
+  background: #1e40af;
+}
+
+/* ===== TABLE ===== */
+
+.roles-table-wrapper {
+  background: white;
+  padding: 20px;
+  border-radius: 16px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+  overflow-x: auto;
+}
+
+.roles-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.roles-table th {
+  background: #2563eb;
+  color: white;
+  padding: 12px;
+  text-align: left;
+}
+
+.roles-table td {
+  padding: 12px;
+  border-bottom: 1px solid #eee;
+}
+
+/* ===== TAGS ===== */
+
+.permission-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.tag {
+  background: #e0f2fe;
+  color: #0369a1;
+  padding: 4px 8px;
+  border-radius: 20px;
+  font-size: 12px;
+}
+
+/* ===== BADGES ===== */
+
+.badge {
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+  color: white;
+}
+
+.badge.green {
+  background: #22c55e;
+}
+
+.badge.red {
+  background: #ef4444;
+}
+
+/* ===== ACTION BUTTONS ===== */
+
+.toggle-btn {
+  padding: 6px 12px;
+  border: none;
+  border-radius: 6px;
+  background: #f59e0b;
+  color: white;
+  cursor: pointer;
+}
+
+.delete-btn {
+  padding: 6px 12px;
+  border: none;
+  border-radius: 6px;
+  background: #ef4444;
+  color: white;
+  cursor: pointer;
+}
+/* ===== MOBILE IMPROVEMENTS ===== */
+@media (max-width: 768px) {
+
+  .roles-container {
+    padding: 15px;
+  }
+
+  .roles-container h1 {
+    font-size: 22px;
+    margin-bottom: 15px;
+  }
+
+  /* CARD */
+  .roles-card {
+    padding: 18px;
+    border-radius: 14px;
+  }
+
+  .roles-card input[type="text"] {
+    font-size: 16px; /* prevent zoom */
+    padding: 12px;
+  }
+
+  /* PERMISSION GRID */
+  .permission-grid {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .permission-grid label {
+    font-size: 13px;
+    padding: 10px;
+  }
+
+  /* BUTTON FULL WIDTH */
+  .roles-card button {
+    width: 100%;
+    padding: 14px;
+    font-size: 15px;
+  }
+
+  /* TABLE FIX */
+  .roles-table {
+    min-width: 650px;
+  }
+
+  .roles-table-wrapper {
+    padding: 10px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .roles-table th,
+  .roles-table td {
+    padding: 10px;
+    font-size: 12px;
+  }
+
+  /* TAGS */
+  .tag {
+    font-size: 11px;
+    padding: 3px 7px;
+  }
+
+  /* BUTTONS */
+  .toggle-btn,
+  .delete-btn {
+    padding: 8px 10px;
+    font-size: 13px;
+  }
+}
+
+/* ===== EXTRA SMALL DEVICES ===== */
+@media (max-width: 500px) {
+
+  .roles-container {
+    padding: 10px;
+  }
+
+  /* Card-style table */
+  .roles-table {
+    border-collapse: separate;
+    border-spacing: 0 10px;
+  }
+
+  .roles-table tr {
+    background: #fff;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    border-radius: 10px;
+  }
+
+  .roles-table td {
+    display: block;
+    width: 100%;
+    border-bottom: none;
+    padding: 10px;
+    text-align: left;
+  }
+
+  .roles-table td::before {
+    content: attr(data-label);
+    font-weight: 600;
+    display: block;
+    margin-bottom: 4px;
+    font-size: 11px;
+    color: #64748b;
+  }
+
+  .roles-table th {
+    display: none; /* hide headers */
+  }
+
+  /* Buttons full width */
+  .toggle-btn,
+  .delete-btn {
+    width: 100%;
+    margin-top: 6px;
+  }
+}

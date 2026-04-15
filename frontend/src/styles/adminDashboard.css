@@ -1,0 +1,135 @@
+.dashboard-container {
+  padding: 30px;
+  background: #f4f7fc;
+  min-height: 100vh;
+}
+
+.dashboard-cards {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin-bottom: 40px;
+}
+
+.card {
+  flex: 1;
+  min-width: 200px;
+  background: white;
+  padding: 25px;
+  border-radius: 14px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+  text-align: center;
+}
+
+.card h2 {
+  font-size: 26px;
+  margin-bottom: 8px;
+}
+
+.chart-container {
+  background: white;
+  padding: 25px;
+  border-radius: 14px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+
+.dark {
+  background: #1e1e2f;
+  color: white;
+}
+/* ===== MOBILE IMPROVEMENTS ===== */
+@media (max-width: 768px) {
+
+  .dashboard-container {
+    padding: 15px;
+  }
+
+  /* Cards stacked */
+  .dashboard-cards {
+    flex-direction: column;
+    gap: 15px;
+    margin-bottom: 25px;
+  }
+
+  .card {
+    padding: 20px;
+    border-radius: 12px;
+  }
+
+  .card h2 {
+    font-size: 22px;
+  }
+
+  /* Chart responsive */
+  .chart-container {
+    padding: 18px;
+    border-radius: 12px;
+  }
+
+  .chart-container canvas {
+    width: 100% !important;
+    height: auto !important;
+  }
+}
+
+/* ===== EXTRA SMALL DEVICES ===== */
+@media (max-width: 500px) {
+
+  .dashboard-container {
+    padding: 10px;
+  }
+
+  .card {
+    padding: 18px;
+  }
+
+  .card h2 {
+    font-size: 20px;
+  }
+
+  /* Add scroll if chart is large */
+  .chart-container {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+}
+
+/* ===== TOUCH FRIENDLY ENHANCEMENT ===== */
+@media (max-width: 768px) {
+
+  .card {
+    transition: 0.2s ease;
+  }
+
+  .card:active {
+    transform: scale(0.98);
+  }
+}
+/* ===== FORCE MOBILE SIDEBAR (FINAL FIX) ===== */
+@media (max-width: 900px) {
+
+  .sidebar {
+    display: block !important;   /* 🔥 override hidden */
+    position: fixed !important;
+    top: 0;
+    left: 0;
+    width: 260px;
+    height: 100%;
+    background: #1e293b;
+    z-index: 2000;
+
+    transform: translateX(-100%);
+    transition: 0.3s ease;
+  }
+
+  .sidebar.active {
+    transform: translateX(0);
+  }
+
+  .sidebar-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.4);
+    z-index: 1500;
+  }
+}
